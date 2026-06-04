@@ -1,84 +1,57 @@
-python train.py
-python evaluate.py
-python run_xai.py
-streamlit run app.py
+# Pneumonia-Multimodal
 
+A multimodal deep learning system for pneumonia diagnosis that combines Chest X-ray images and clinical data to improve prediction performance and provide more comprehensive medical insights.
 
-D:\Xraymulti\
-├── knowledge_base\          (Thư mục chứa file rules phác đồ y khoa)
-│   ├── ai_decision_rules.txt
-│   ├── lab_rules.txt
-│   └── policy.txt
-├── sources\                 (Thư mục dữ liệu nguồn)
-│   ├── TRAIN\
-│   ├── TEST\
-│   ├── VAL\
-│   ├── split_val_data.py
-│   ├── val_files_list.txt
-│   └── Comprehensive_Metadata.csv
-├── src\                     (Thư mục chứa mã nguồn lõi - Reusable Code)
-│   ├── config.py            (Quản lý toàn bộ đường dẫn, tham số)
-│   ├── dataset.py           (Xử lý nạp dữ liệu ảnh và sinh hóa)
-│   ├── model.py             (Định nghĩa kiến trúc mạng Mid-Fusion)
-│   ├── explainers.py        (Chứa hàm xử lý toán học của SHAP và Grad-CAM)
-│   ├── llm_agent.py         (Chứa toàn bộ não bộ của RAG và Gemini)
-│   └── report_export.py     (Xuất báo cáo chẩn đoán ra file)
-├── reports\                 (Thư mục chứa báo cáo đã xuất)
-├── .env                     (File chứa GEMINI_API_KEY)
-├── audit_log.csv            (Lịch sử truy vấn và chẩn đoán)
-├── clinical_scaler.pkl      (Scaler cho dữ liệu lâm sàng)
-├── label_encoder.pkl        (Encoder cho nhãn phân loại)
-├── FUSION_seresnet50_best.pth (Mô hình tốt nhất đã huấn luyện)
-├── train.py                 (Script chuyên dùng để huấn luyện)
-├── evaluate.py              (Script chuyên dùng để kiểm thử ma trận nhầm lẫn)
-├── run_xai.py               (Script chuyên gọi xuất biểu đồ giải thích)
-└── app.py                   (Giao diện hiển thị Streamlit)
+## Project Overview
 
+This project explores the integration of medical imaging and structured clinical information for automated pneumonia detection.
 
+The system consists of:
 
+* Image Branch: Chest X-ray feature extraction using deep learning.
+* Clinical Branch: Processing patient clinical features.
+* Fusion Layer: Combines image and clinical representations.
+* Classification Head: Predicts pneumonia presence.
 
+## Key Features
 
-KIẾN TRÚC FUSION MODEL (CẬP NHẬT: HARD MASKING & LƯỢC BỎ ATTENTION)
-├── NHÁNH 1: ẢNH X-QUANG (Image Branch)                  ├── NHÁNH 2: LÂM SÀNG (Clinical Branch)
-│   ├── Input: Ảnh PIL (RGB)                             │   ├── Input: Age, Gender, WBC_Count, CRP_Level
-│   ├── Tiền xử lý cốt lõi:                              │   ├── Tiền xử lý (Scaler, Encoder)
-│   │   ├── Auto Crop (Cắt sát lồng ngực)                │   ├── Tensor: kích thước (B, 4)
-│   │   └── Tạo Lung Mask & Dilate (Giãn nở màng phổi)   │   │
-│   |   |__ Hard Masking:                         │   │
-│   │   └── Nhân Ảnh gốc x Mask (Xóa nền đen tuyệt đối)  │   ├── Khối Meta Branch (MLP)
-│   ├── Transform (Resize 224x224, Normalize)            │   │   ├── Linear (4 -> 32)
-│   ├── Augmentation: Random Erasing (Chỉ lúc Train)     │   │   ├── Activation: ReLU
-│   ├── Tensor đầu vào: kích thước (B, 3, 224, 224)      │   │   ├── Linear (32 -> 64)
-│   │                                                    │   │   └── Activation: ReLU
-│   ├── Backbone: SE-ResNet50                            │   │
-│   │   ├── Stem (Conv 7x7, MaxPool)                     │   │
-│   │   ├── Các khối SE-ResBlock (Stage 1 đến 4)         │   │
-│   │   └── Feature Map đầu ra: (B, 2048, 7, 7)          │   │
-│   │                                                    │   │
-│   ├── Pooling: AdaptiveAvgPool2d(1, 1) -> Flatten      │   │
-│   │                                                    │   │
-│   └── Khối Image Projection                            │   │
-│       ├── Linear (2048 -> 128)                         │   │
-│       ├── BatchNorm1d (128)                            │   │
-│       └── Activation: ReLU                             │   │
-│       └── Vector ảnh [h_img]: kích thước (B, 128)      │   └── Vector số liệu [h_meta]: kích thước (B, 64)
-│                                                        │
-└───────────────────────────┬────────────────────────────┘
-                            │
-├── ĐIỂM KẾT HỢP (Gated Classifier)
-│   ├── Nối (Concat): [h_img, h_meta] -> Vector kích thước (B, 192)
-│   │
-│   ├── Attention Gate (Phân phối trọng số)
-│   │   ├── Linear (192 -> 1) -> Sigmoid
-│   │   └── Output: Hệ số alpha (0 đến 1)
-│   │
-│   ├── Meta Projection (Đồng bộ chiều)
-│   │   └── Linear (64 -> 128) -> [h_meta_proj]
-│   │
-│   ├── Gated Fusion (Hòa trộn)
-│   │   └── Công thức: Fused = alpha * h_img + (1 - alpha) * h_meta_proj
-│   │
-│   └── Fully Connected Layer (Phân loại)
-│       └── Linear (128 -> 2)
-│
-└── OUTPUT: Logits [NORMAL, PNEUMONIA] -> Softmax -> Xác suất
+* Multimodal learning
+* Chest X-ray image analysis
+* Clinical feature integration
+* End-to-end training pipeline
+* Explainable architecture
+* Research-oriented implementation
+
+## Tech Stack
+
+* Python
+* PyTorch
+* NumPy
+* Pandas
+* Scikit-learn
+* OpenCV
+* Matplotlib
+
+## Project Structure
+
+```text
+project/
+├── data/
+├── models/
+├── training/
+├── evaluation/
+├── notebooks/
+├── configs/
+└── README.md
+```
+
+## Future Work
+
+* Transformer-based fusion
+* Explainable AI techniques
+* Clinical report generation
+* Deployment as a web application
+
+## License
+
+MIT License
