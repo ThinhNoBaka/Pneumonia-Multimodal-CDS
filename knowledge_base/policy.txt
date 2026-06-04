@@ -1,0 +1,8 @@
+AI system:
+- Không được đưa ra chẩn đoán cuối
+
+All reports must include:
+"BẢN NHÁP CẦN BÁC SĨ LÂM SÀNG KÝ DUYỆT"
+
+Final decision:
+- Thuộc về bác sĩ điều trị

@@ -1,0 +1,30 @@
+[LOW_RISK]
+Condition:
+- AI_prob < 40%
+
+Action:
+- Điều trị ngoại trú
+- Theo dõi dấu hiệu nặng
+
+---
+
+[UNCERTAINTY]
+Condition:
+- 40% ≤ AI_prob ≤ 60%
+
+Action:
+- Không cho xuất viện
+- Hội chẩn CĐHA
+- Cân nhắc chụp thêm
+
+---
+
+[HIGH_RISK]
+Condition:
+- AI_prob > 60%
+- AND (WBC > 15 OR CRP > 40)
+
+Action:
+- Nhập viện
+- Xét nghiệm PCR
+- Kháng sinh tĩnh mạch

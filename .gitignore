@@ -1,0 +1,22 @@
+# Chặn môi trường ảo và cấu hình IDE
+venv310/
+.claude/
+.vscode/
+
+# Chặn toàn bộ dữ liệu ảnh thô và metadata (Nằm trong thư mục sources)
+sources/
+
+# Chặn các file mô hình huấn luyện và bộ chuẩn hóa (Nặng, không up lên Git)
+*.pth
+*.pkl
+
+# Chặn các file kết quả và log sinh ra khi chạy app (Tránh rác repo)
+reports/
+audit_log.csv
+
+# Chặn cấu hình bảo mật (Chứa API Key thật của bạn)
+.env
+
+# Chặn các thư mục cache của Python
+**/__pycache__/
+*.pyc

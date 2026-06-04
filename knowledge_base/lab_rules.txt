@@ -1,0 +1,9 @@
+[WBC]
+- <10 x10^9/L: nghi virus
+- 10–15: vùng xám
+- >15: nghi nhiễm khuẩn
+
+[CRP]
+- <10 mg/L: bình thường/virus
+- 10–40 mg/L: trung bình
+- >40 mg/L: nhiễm trùng cấp, cân nhắc nhập viện
